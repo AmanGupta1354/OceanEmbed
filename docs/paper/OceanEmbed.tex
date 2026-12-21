@@ -1,0 +1,376 @@
+\documentclass[10pt,a4paper]{article}
+
+% ---------------------------------------------------------------
+%  Page geometry and fonts (Computer Modern, as in the original)
+% ---------------------------------------------------------------
+\usepackage[a4paper,left=11.5mm,right=11.2mm,top=11mm,bottom=12mm]{geometry}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[font=scriptsize,labelfont=bf,labelsep=period,skip=4pt]{caption}
+\captionsetup[figure]{name=Fig.}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,citecolor={rgb:red,0;green,0;blue,153},
+            urlcolor={rgb:red,0;green,0;blue,153},
+            linkcolor={rgb:red,0;green,0;blue,153}]{hyperref}
+
+% ---------------------------------------------------------------
+%  Colours (sampled from the original PDF)
+% ---------------------------------------------------------------
+\definecolor{oceanblue}{HTML}{144678}   % section headings
+\definecolor{authorgrey}{HTML}{5A5A5A}  % author line
+\definecolor{linkblue}{HTML}{000099}    % citations and DOIs
+\definecolor{redframe}{HTML}{C85A50}
+\definecolor{redfill}{HTML}{FCE8E5}
+\definecolor{orangeframe}{HTML}{D29632}
+\definecolor{orangefill}{HTML}{FDF0DA}
+\definecolor{blueframe}{HTML}{4664B4}
+\definecolor{bluefill}{HTML}{E4ECFA}
+
+\hypersetup{citecolor=linkblue,urlcolor=linkblue,linkcolor=linkblue}
+
+% ---------------------------------------------------------------
+%  Section headings:  "1. Problem, Gap and Users"
+% ---------------------------------------------------------------
+\titleformat{\section}{\normalsize\bfseries\color{oceanblue}}{\thesection.}{0.4em}{}
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+
+% Run-in bold paragraph headings ("Inputs.", "Splits." ...)
+\newcommand{\para}[1]{\textbf{#1}\ }
+
+% Boxes in Section 7
+\newtcolorbox{redbox}{enhanced,colback=redfill,colframe=redframe,
+  boxrule=0.5pt,arc=2pt,left=5pt,right=5pt,top=2pt,bottom=2pt,
+  fontupper=\footnotesize,before skip=4pt,after skip=4pt}
+\newtcolorbox{orangebox}{enhanced,colback=orangefill,colframe=orangeframe,
+  boxrule=0.5pt,arc=2pt,left=5pt,right=5pt,top=2pt,bottom=2pt,
+  fontupper=\footnotesize,before skip=4pt,after skip=4pt}
+\newtcolorbox{bluebox}{enhanced,colback=bluefill,colframe=blueframe,
+  boxrule=0.5pt,arc=2pt,left=5pt,right=5pt,top=2pt,bottom=3pt,
+  fontupper=\scriptsize,before skip=4pt,after skip=4pt}
+
+% Lists
+\setlist[itemize]{leftmargin=9.6pt,label=\textbullet,itemsep=0pt,topsep=1pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=13.3pt,label=\textbf{\arabic*.},itemsep=0pt,topsep=2pt,parsep=0pt}
+
+% Figure inside multicols (no floats there)
+\newenvironment{colfigure}{\par\medskip\noindent\begin{minipage}{\linewidth}\centering}
+  {\end{minipage}\par\medskip}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\columnsep}{14pt}
+\renewcommand{\arraystretch}{1.05}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\pagestyle{empty}
+
+\begin{document}
+\small
+
+% ===============================================================
+%  Title block
+% ===============================================================
+\vspace*{-28pt}\begin{center}
+  {\Large\bfseries
+   \makebox[\textwidth][c]{OceanEmbed: Satellite Embedding-Based Deep Learning Framework for}\\[-1pt]
+   \makebox[\textwidth][c]{Reconstruction of Subsurface Ocean Temperature}\par}
+  \vspace{2pt}
+  {\normalsize\color{authorgrey} Prapti Kambli, Aryan Patil, Aman Gupta, Janvi Shah}
+  \quad{\normalsize$\cdot$}\quad{\normalsize\itshape Team Paragons}
+\end{center}
+
+\vspace{-3pt}
+\noindent\rule{\textwidth}{0.5pt}\par\vspace{2pt}
+\noindent
+\begin{minipage}[t]{0.20\textwidth}
+  {\small\bfseries KEYWORDS}\par\vspace{-4pt}
+  \rule{\linewidth}{0.4pt}\par\vspace{1pt}
+  {\footnotesize
+  Subsurface temperature\\
+  Satellite embedding\\
+  Observation fusion\\
+  Uncertainty\\
+  Cyclone heat potential\\
+  North Indian Ocean\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.775\textwidth}
+  {\small\bfseries ABSTRACT}\par\vspace{-4pt}
+  \rule{\linewidth}{0.4pt}\par\vspace{1pt}
+  {\footnotesize
+  \textbf{OceanEmbed} reconstructs daily 3D ocean temperature at 15 standard depths (0--1000\,m) over the North
+  Indian Ocean (5\textdegree--30\textdegree N, 45\textdegree--105\textdegree E) at 0.25\textdegree{} from satellite SST, SSS, SLA, surface currents and winds. A CNN--Transformer
+  encoder compresses a 7-day surface stack into a per-pixel \emph{satellite embedding}; a shared depth decoder
+  predicts temperature with calibrated uncertainty. One model runs \emph{surface-only} or \emph{fuses} whatever sparse in-situ
+  profiles exist that day. Profiles become decision products---cyclone heat potential, thermocline and mixed-layer
+  depth, subsurface heatwave and reef heat-stress indices, and an observation-targeting map---served by a daily,
+  CPU-only pipeline and validated against INCOIS gridded Argo and held-out Argo floats, with GLORYS's own
+  error as the reference ceiling.\par}
+\end{minipage}
+\par\vspace{3pt}
+\noindent\rule{\textwidth}{0.5pt}
+
+\vspace{-2pt}
+
+% ===============================================================
+%  Page 1, top: Sections 1 and 2
+% ===============================================================
+\begin{multicols}{2}
+\section{Problem, Gap and Users}
+Subsurface temperature governs cyclone intensification, marine
+heatwaves, fish habitat and ocean--monsoon coupling, yet in-situ
+profiles are sparse~[\hyperlink{ref9}{9}]. Satellite surface fields carry subsurface
+signatures (thermocline displacement, eddies, mixing, remotely forced waves),
+but the mapping is nonlinear and regime-dependent across the Arabian Sea,
+the Bay of Bengal and monsoon phases.
+
+Existing 3D fields---reanalyses~[\hyperlink{ref1}{1}] and statistical merges such as
+ARMOR3D~[\hyperlink{ref2}{2}]---are costly to run or rerun, rarely carry per-pixel
+uncertainty, and are not packaged as decisions. A learned model
+runs in seconds, making daily ensembles, reruns and what-if
+queries effectively free. \textbf{Gap:} a fast, uncertainty-aware estimate
+that works from surface data alone, improves with any in-situ
+profile, and outputs decision-ready indicators.
+
+\columnbreak
+
+{\scriptsize
+\noindent\begin{tabularx}{\linewidth}{@{}P{0.29\linewidth}Y@{}}
+\toprule
+\textbf{User} & \textbf{Output that drives the decision}\\
+\midrule
+Cyclone desks (IMD, INCOIS) & TCHP and 26\,\textdegree C isotherm depth, with $\sigma$\\
+Fisheries advisories & Thermocline depth (D20), mixed-layer depth\\
+Reef managers & Subsurface heat stress at 5--30\,m\\
+Argo and glider planners & Uncertainty-ranked observation targets\\
+Research, assimilation & Profiles + $\sigma$ as NetCDF/Zarr\\
+\bottomrule
+\end{tabularx}\par}
+
+\section{Proposed Solution}
+\begin{enumerate}
+  \item \textbf{Satellite embedding:} a per-cell latent vector $z$ ($d$=32--64)
+        summarising the multi-day surface neighbourhood; as the
+        \emph{only} path to the output, it is reusable and clusterable into
+        ocean regimes.
+  \item \textbf{Dual-mode fusion:} optional sparse in-situ channels, so one
+        model serves surface-only coverage and operational use.
+  \item \textbf{Calibrated uncertainty:} $\sigma$ at every level (variance head +
+        small ensemble).
+  \item \textbf{Decision products:} derived deterministically from each
+        profile.
+\end{enumerate}
+\end{multicols}
+
+% ---------------- Figure 1 (full width) ----------------
+\vspace{-2pt}
+\begin{center}
+  \includegraphics[width=0.93\textwidth]{fig1_pipeline.png}
+  \captionof{figure}{OceanEmbed end-to-end: offline training (top lane) and the daily operational pipeline (bottom lane) share one model.}
+\end{center}
+\vspace{-4pt}
+
+% ===============================================================
+%  Page 1, bottom: Section 3
+% ===============================================================
+\begin{multicols}{2}
+\section{Model, Data and Training}
+\para{Inputs.} SST, SSS, SLA, currents and winds (U,V) for days
+$t{-}6\ldots t$, plus bathymetry, lat/lon and day-of-year; optionally a
+sparse grid of in-situ temperature at 15 depths with mask and
+age channels.
+
+\para{Architecture.} A residual CNN down-samples to 1/8 resolution;
+two Transformer blocks at the bottleneck ($\sim$400 tokens)
+capture basin-scale links such as coastal Kelvin waves travelling
+from the Bay of Bengal into the Arabian Sea. An up-sampling
+path outputs $z$ per cell, and a shared MLP maps $z$ to mean and
+log-variance at the 15 standard depths.
+
+\para{Targets and loss.} GLORYS~[\hyperlink{ref1}{1}] is interpolated to the standard
+depths and expressed as anomalies from a daily climatology, standardised
+per depth, so no hand-tuned depth weights are needed.
+Training minimises a bathymetry-masked Gaussian negative log-likelihood.
+No monotonic-with-depth constraint is imposed: the
+Bay of Bengal has winter temperature inversions.
+
+\begin{colfigure}
+  \includegraphics[width=\linewidth]{fig2_architecture.png}
+  \captionof{figure}{Encoder, per-pixel satellite embedding and depth decoder.}
+\end{colfigure}
+
+\para{Robustness.} Channel dropout tolerates late input products.
+Simulated profiles (0 to $N$ GLORYS columns at historical Argo
+positions, with noise, and none on many days) teach the model
+to use observations without depending on them.
+\end{multicols}
+
+\newpage
+
+% ===============================================================
+%  Page 2
+% ===============================================================
+\begin{multicols}{2}
+\section{Data and Evaluation}
+{\scriptsize
+\noindent\begin{tabularx}{\linewidth}{@{}P{0.155\linewidth}Y P{0.27\linewidth}@{}}
+\toprule
+\textbf{Var.} & \textbf{Product} & \textbf{Native res.}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Inputs (all regridded to 0.25\textdegree, daily)}}\\
+SST & OSTIA~[\hyperlink{ref3}{3}] & 0.05\textdegree, daily\\
+SSS & Multi-obs SSS~[\hyperlink{ref4}{4}] & 0.125\textdegree, daily\\
+SLA & DUACS L4~[\hyperlink{ref5}{5}] & 0.25\textdegree, daily\\
+Currents & OSCAR v2~[\hyperlink{ref6}{6}] & 0.25\textdegree, daily\\
+Winds & CCMP v3~[\hyperlink{ref7}{7}] & 0.25\textdegree, 6-hourly\\
+\multicolumn{3}{@{}l}{\emph{Target and evaluation}}\\
+Temp. & GLORYS12~[\hyperlink{ref1}{1}] (target) & 1/12\textdegree, 50 levels\\
+Temp. & INCOIS gridded Argo~[\hyperlink{ref8}{8}] & 1\textdegree, monthly\\
+Profiles & Argo GDAC~[\hyperlink{ref9}{9}] (fusion/eval.) & point, daily\\
+\bottomrule
+\end{tabularx}\par}
+
+\para{Splits.} Year blocks with buffer gaps: train 1993--2014, validate
+2015--16, test 2017 onward, including cyclones Fani (2019), Amphan (2020),
+Mocha (2023) and the 2019 positive Indian Ocean Dipole.
+
+{\scriptsize
+\noindent\begin{tabularx}{\linewidth}{@{}P{0.17\linewidth}P{0.27\linewidth}Y@{}}
+\toprule
+\textbf{Mode} & \textbf{Reference} & \textbf{What it proves}\\
+\midrule
+Surface-only & Gridded Argo (1\textdegree, monthly) & Skill vs.\ observations unseen in training\\
+Fusion & Held-out Argo floats (daily) & Value of in-situ data; daily skill\\
+Emulation & GLORYS test years & Fidelity of the learned mapping\\
+Ceiling & GLORYS vs.\ gridded Argo & Best achievable from GLORYS\\
+\bottomrule
+\end{tabularx}\par}
+
+\para{Metrics:} RMSE, bias, correlation and skill relative to climatology,
+per depth $\times$ basin $\times$ season $\times$ event; $\sigma$ calibration
+(spread--error agreement). \textbf{Baselines:} climatology, linear regression,
+gradient-boosted trees, and ARMOR3D~[\hyperlink{ref2}{2}] where available.
+Headline results focus on the 50--300\,m thermocline band, where
+surface-to-depth inference is most demanding and most valuable.
+
+\section{Products and Delivery}
+\textbf{Decision products} (derived from each profile):
+\begin{itemize}
+  \item \textbf{Cyclone:} tropical cyclone heat potential (TCHP), 26\,\textdegree C
+        isotherm depth.
+  \item \textbf{Fisheries:} thermocline depth (D20), mixed-layer depth.
+  \item \textbf{Marine heatwaves:} subsurface flags where anomalies exceed
+        the climatological 90th percentile for several days; reef heat
+        stress at 5--30\,m for reef regions.
+  \item \textbf{Observation targeting:} cells ranked by $\sigma \times$ importance
+        (cyclone-prone waters, reefs, fishing grounds), backed by $\sigma$ calibration checks.
+\end{itemize}
+
+\para{Daily pipeline.} At T+1 day a scheduled job fetches near-real-time
+inputs and new Argo profiles, harmonises them, runs the
+ensemble on CPU via ONNX, adds climatology back, derives
+products and writes versioned, CF-compliant Zarr/NetCDF. A
+read-only API serves profiles, maps, indicators and skill. If too
+many inputs are missing, the system serves climatology with a
+visible flag instead of failing silently. Every file records model and
+input-product versions; the API is read-only and rate-limited.
+\textbf{Live verification:} each day's new Argo profiles score the previous
+reconstruction, feeding a rolling skill panel and drift alert.
+
+\begin{colfigure}
+  \includegraphics[width=\linewidth]{fig3_dashboard.png}
+  \captionof{figure}{Role-based dashboard design.}
+\end{colfigure}
+
+\columnbreak
+
+\section{Technology Stack}
+{\scriptsize
+\noindent\begin{tabularx}{\linewidth}{@{}P{0.155\linewidth}P{0.35\linewidth}Y@{}}
+\toprule
+\textbf{Layer} & \textbf{Tools} & \textbf{Why}\\
+\midrule
+Data access & Copernicus Marine Toolbox, argopy & Scripted, reproducible downloads\\
+Processing & xarray, Dask, xESMF, Zarr & Out-of-core 4D grids; conservative regridding\\
+Modelling & PyTorch (AMP), W\&B & Training, ablations, experiment tracking\\
+Baselines & scikit-learn, LightGBM & Classical skill reference\\
+Serving & ONNX Runtime, Prefect, FastAPI, S3 storage & CPU inference, daily scheduling, read-only API\\
+Interface & Streamlit + Plotly/Folium & Role-based maps and profiles\\
+\bottomrule
+\end{tabularx}\par}
+
+\section{Feasibility, Scalability and Risks}
+\begin{redbox}
+\textbf{Technical and economic.} The domain is $\sim$100$\times$240 cells: one
+day of output is $\sim$1.4\,MB per field ($\sim$1\,GB/year with $\sigma$), and GLORYS
+targets since 1993 total $\sim$15\,GB. Training fits a single GPU;
+inference takes seconds on CPU, so serving needs no GPU. All data
+is open, with no licence costs.
+\end{redbox}
+
+\begin{orangebox}
+\textbf{Operational and scalable.} Staged build, demoable at each step:
+baselines $\rightarrow$ surface-only model $\rightarrow$ uncertainty and products $\rightarrow$ fusion
+and targeting. Precomputed daily outputs make the API a
+cheap lookup that scales horizontally; other basins need only new
+tiles and retraining.
+\end{orangebox}
+
+\begin{bluebox}
+\noindent\begin{tabularx}{\linewidth}{@{}P{0.33\linewidth}Y@{}}
+\multicolumn{2}{@{}l}{\textbf{Key risks and mitigation}}\\
+\midrule
+Target inherits Argo & Report GLORYS-vs-Argo ceiling; held-out floats\\
+Reprocessed-to-NRT shift & NRT test period; channel dropout\\
+Skill decays with depth & Per-level skill vs.\ climatology\\
+Unseen extremes & Ensemble spread + daily live verification\\
+Fusion leakage & Leave-floats-out evaluation\\
+\bottomrule
+\end{tabularx}
+\end{bluebox}
+
+\section{Differentiation and Roadmap}
+\begin{itemize}
+  \item \textbf{One model, two modes:} surface-only for coverage, fusion
+        for operations.
+  \item \textbf{Uncertainty as a product:} usable for assimilation and for
+        deciding where to observe next.
+  \item \textbf{Decisions, not just fields:} indicators built for Indian ocean-service users.
+  \item \textbf{Rigorous validation:} reference ceiling, baselines and depth-wise
+        skill, not a single headline number.
+\end{itemize}
+\textbf{Scope:} \emph{core}---surface-only model, baselines, evaluation, $\sigma$, products,
+dashboard; \emph{differentiators}---fusion, targeting, reef index.
+\textbf{Next:} joint salinity reconstruction (density, barrier layers,
+sound speed), plain-language advisories generated from API outputs,
+and 7--30 day subsurface forecasting.
+
+\section*{References}
+{\scriptsize
+\raggedright\begin{enumerate}[label={[\arabic*]},leftmargin=13pt,labelsep=4pt,itemsep=1.2pt,topsep=2pt]
+  \item \hypertarget{ref1}{}Copernicus Marine Service, \emph{GLORYS12V1 Global Ocean Physics Reanalysis},
+        \href{https://doi.org/10.48670/moi-00021}{doi:10.48670/moi-00021}.
+  \item \hypertarget{ref2}{}Copernicus Marine Service, \emph{ARMOR3D Multi-Observation Global Ocean 3D T/S},
+        \href{https://doi.org/10.48670/moi-00052}{doi:10.48670/moi-00052}.
+  \item \hypertarget{ref3}{}Copernicus Marine Service, \emph{OSTIA Global SST Analysis},
+        \href{https://doi.org/10.48670/moi-00168}{doi:10.48670/moi-00168}.
+  \item \hypertarget{ref4}{}Copernicus Marine Service, \emph{Multi-Observation Global SSS},
+        \href{https://doi.org/10.48670/moi-00051}{doi:10.48670/moi-00051}.
+  \item \hypertarget{ref5}{}Copernicus Marine Service, \emph{DUACS Global Sea Level L4},
+        \href{https://doi.org/10.48670/moi-00145}{doi:10.48670/moi-00145}.
+  \item \hypertarget{ref6}{}ESR / NASA PO.DAAC, \emph{OSCAR v2.0 Ocean Surface Currents}.
+  \item \hypertarget{ref7}{}Remote Sensing Systems, \emph{CCMP v3 Ocean Surface Wind Vectors}.
+  \item \hypertarget{ref8}{}INCOIS, \emph{Gridded Argo Temperature (Live Access Server / ERDDAP)}.
+  \item \hypertarget{ref9}{}Argo, \emph{Argo float data and metadata from the Global Data Assembly Centre},
+        SEANOE, \href{https://doi.org/10.17882/42182}{doi:10.17882/42182}.
+\end{enumerate}\par}
+\end{multicols}
+
+\end{document}

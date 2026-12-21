@@ -1,0 +1,51 @@
+@theme {
+  --color-*: initial;
+  --color-navy-950: #04121f;
+  --color-navy-900: #071e33;
+  --color-navy-800: #0b2b49;
+  --color-navy-700: #123f68;
+  --color-blue-600: #1b5e96;
+  --color-blue-500: #2878b5;
+  --color-blue-400: #4f9ad4;
+  --color-blue-300: #86bde6;
+  --color-blue-100: #dcebf7;
+  --color-ink: #e8f1f8;
+  --color-ink-muted: #9db6cb;
+  --color-line: #1d4468;
+  --color-heat-500: #e8833a;
+  --color-heat-600: #c9602a;
+  --color-ok: #3fa796;
+  --color-light-bg: #f4f8fb;
+  --color-light-text: #0b2038;
+  --color-light-muted: #3d5670;
+  --color-light-line: #c4d6e5;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --text-*: initial;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 20px;
+  --text-xl: 28px;
+  --text-hero: 56px;
+
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-semibold: 600;
+
+  --leading-*: initial;
+  --leading-body: 1.5;
+  --leading-head: 1.15;
+
+  --radius-*: initial;
+  --radius-sm: 4px;
+
+  --spacing: 8px;
+
+  --shadow-*: initial;
+  --shadow-panel: 0 1px 2px rgba(4, 18, 31, 0.28);
+}

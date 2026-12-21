@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/600.css';
+@import 'leaflet/dist/leaflet.css';
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-navy-950);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+@layer base {
+  h1, h2, h3, h4 { line-height: 1.15; font-weight: 600; margin: 0; }
+  p { margin: 0; }
+  button, select, input { font: inherit; color: inherit; }
+}
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+:focus-visible { outline: 2px solid var(--color-blue-400); outline-offset: 2px; }
+
+.reveal { opacity: 0; transform: translateY(24px); }
+
+.leaflet-container { background: var(--color-navy-900); font-family: var(--font-sans); font-size: 12px; }
+.leaflet-control-attribution { background: rgba(4, 18, 31, 0.8) !important; color: var(--color-ink-muted) !important; font-size: 12px; }
+.leaflet-control-attribution a { color: var(--color-blue-300) !important; }
+.leaflet-bar a { background: var(--color-navy-800); color: var(--color-ink); border-color: var(--color-line); border-radius: 0 !important; }
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-navy-800) 0%, var(--color-navy-700) 50%, var(--color-navy-800) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: 4px;
+}
+.light .skeleton {
+  background: linear-gradient(90deg, #e3edf5 0%, #d2e1ed 50%, #e3edf5 100%);
+  background-size: 200% 100%;
+}
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+.grat-label span { font: 400 12px 'IBM Plex Mono', monospace; color: #9db6cb; text-shadow: 0 0 2px #04121f; white-space: nowrap; }
+.leaflet-tooltip { background: #071e33; color: #e8f1f8; border: 1px solid #1d4468; border-radius: 4px; box-shadow: none; font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; }
+.leaflet-tooltip-top:before { border-top-color: #1d4468; }
+
+:root { color-scheme: dark; }
+.light { color-scheme: light; }
+.map-label span { font: 400 12px 'IBM Plex Sans', sans-serif; white-space: nowrap; display: block; text-align: center; text-shadow: 0 0 3px #04121f; }
+.map-label-sea span { color: #86bde6; letter-spacing: 0.08em; }
+.map-label-land span { color: #9db6cb; }
+
+.fade-in { animation: fade-in 0.24s ease-out both; }
+@keyframes fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.map-light .leaflet-container { background: #dcebf7; }
+.map-light .grat-label span, .map-light .map-label-land span { color: #3d5670; text-shadow: 0 0 2px #f4f8fb; }
+.map-light .map-label-sea span { color: #1b5e96; text-shadow: 0 0 2px #f4f8fb; }
+.map-light .leaflet-control-attribution { background: rgba(244, 248, 251, 0.85) !important; color: #3d5670 !important; }
+.map-light .leaflet-control-attribution a { color: #1b5e96 !important; }
+.map-light .leaflet-bar a { background: #f4f8fb; color: #0b2038; border-color: #c4d6e5; }
